@@ -27,6 +27,11 @@ On Linux, `gcc-mingw-w64` is optional: without it the build uses the compiled
 resources already in `implant/resource/`. On Windows, Python 3.8+ and Go are
 enough.
 
+The implant embeds its manifest and icon through `go:embed`, so the tree in
+`implant/resource/` must stay in place when you build. No C toolchain is needed
+for the default target (`windows/amd64`); set `CGO_ENABLED=0` if you build from
+another host.
+
 **2. Change four values**
 
 ```sh
